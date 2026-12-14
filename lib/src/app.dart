@@ -45,7 +45,7 @@ final _logger = Logger('App');
 const List<String> _kAndroidKidModeWidgetProviders = [
   'org.lichess.mobileV2.widgets.CommunityWidgetProvider',
 ];
-const String _kIosAppGroupId = 'group.org.lichess.mobileV2.LichessWidgets';
+const String _kIosAppGroupId = 'group.com.sawyerlikescode.chess.LichessWidgets';
 const List<String> _kIosBlogWidgetKinds = [
   'OfficialBlogWidget',
   'CommunityBlogWidget',
@@ -220,7 +220,7 @@ class _AppState() extends ConsumerState<Application> {
         CupertinoLocalizationsEo.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      title: 'lichess.org',
+      title: 'Sawyer’s Chess App',
       locale: themeConfig.$5,
       theme: theme.copyWith(
         navigationBarTheme: isIOS

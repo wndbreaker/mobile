@@ -1,3 +1,8 @@
+# Sawyer’s Chess App
+
+An iOS fork of Lichess Mobile for https://chess.sawyerlikescode.com.
+See [iOS builds and server setup](docs/sawyer-ios.md).
+
 # Lichess Mobile
 
 Second iteration of the [Lichess mobile app](https://lichess.org/mobile).

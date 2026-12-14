@@ -48,3 +48,6 @@ doc/api/
 .cache/
 # Widget Preview related
 .widget_preview/
+
+# Generated build configuration (may contain socket protocol value)
+config/sawyer.build.json

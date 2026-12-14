@@ -1,0 +1,63 @@
+name: Sawyer iOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sawyer-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: subosito/flutter-action@v2.23.0
+        with:
+          cache: true
+          flutter-version-file: pubspec.yaml
+      - run: flutter pub get
+      - run: dart run build_runner build
+      - name: Check changed Dart files
+        run: |
+          dart format --output=none --set-exit-if-changed lib/src/constants.dart lib/src/app.dart lib/src/service/notification_service.dart
+          flutter analyze lib/src/constants.dart lib/src/app.dart lib/src/service/notification_service.dart
+      - name: Configure socket authentication
+        env:
+          WS_SECRET: ${{ secrets.SAWYER_WS_SECRET }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          with open('config/sawyer.json') as f:
+              config = json.load(f)
+          if os.environ.get('WS_SECRET'):
+              config['LICHESS_WS_SECRET'] = os.environ['WS_SECRET']
+          with open('config/sawyer.build.json', 'w') as f:
+              json.dump(config, f)
+          PY
+      - name: Build unsigned iPhone app
+        run: >-
+          flutter build ios --release --no-codesign
+          --target=lib/main_fdroid.dart
+          --dart-define-from-file=config/sawyer.build.json
+          --build-number=${{ github.run_number }}
+      - name: Package for signing
+        run: |
+          mkdir -p build/sawyer/Payload
+          ditto build/ios/iphoneos/Runner.app build/sawyer/Payload/Runner.app
+          cd build/sawyer
+          zip -qry Sawyer-Chess-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: Sawyer-Chess-iOS-unsigned
+          path: build/sawyer/Sawyer-Chess-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7

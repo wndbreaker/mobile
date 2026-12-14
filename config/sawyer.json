@@ -1,0 +1,5 @@
+{
+  "LICHESS_HOST": "chess.sawyerlikescode.com",
+  "LICHESS_WS_HOST": "chess.sawyerlikescode.com",
+  "LICHESS_CDN_HOST": "https://chess.sawyerlikescode.com"
+}

@@ -1,7 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
-const kLichessHost = String.fromEnvironment('LICHESS_HOST', defaultValue: 'lichess.dev');
+const kLichessHost = String.fromEnvironment(
+  'LICHESS_HOST',
+  defaultValue: 'chess.sawyerlikescode.com',
+);
 
 /// The websocket host used when the server could not tell which ones to use, or the one set with
 /// `--dart-define=LICHESS_WS_HOST`, which overrides the hosts given by the server.
@@ -22,7 +25,7 @@ const kLichessWSSecret = String.fromEnvironment(
 
 const kLichessCDNHost = String.fromEnvironment(
   'LICHESS_CDN_HOST',
-  defaultValue: 'https://lichess.org',
+  defaultValue: 'https://chess.sawyerlikescode.com',
 );
 
 const kLichessOpeningExplorerHost = String.fromEnvironment(
@@ -40,7 +43,7 @@ const kLichessExternalEngineEndpoint = String.fromEnvironment(
   defaultValue: 'https://engine.lichess.ovh',
 );
 
-const kLichessCustomUriSchemeName = 'org.lichess.mobile';
+const kLichessCustomUriSchemeName = 'com.sawyerlikescode.chess';
 
 const kLichessClientId = 'lichess_mobile';
 
