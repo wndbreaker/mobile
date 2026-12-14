@@ -105,5 +105,5 @@ jobs:
           SHARD: ${{ matrix.shard }}
         run: |
           mapfile -t files < <(find test -name '*_test.dart' | sort | awk -v n="$TOTAL_SHARDS" -v i="$SHARD" 'NR % n == i')
-          flutter test "${files[@]}"
+          flutter test --dart-define=LICHESS_HOST=lichess.dev --dart-define=LICHESS_CDN_HOST=https://lichess.org "${files[@]}"
 
